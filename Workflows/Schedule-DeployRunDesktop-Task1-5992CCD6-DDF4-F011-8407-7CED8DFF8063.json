@@ -1,0 +1,74 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_uiflow_1": {
+        "api": {
+          "name": "shared_uiflow"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "system_shareduiflow_68e96"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "type": "Recurrence",
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "startTime": "2026-01-19T03:00:00Z",
+            "schedule": {
+              "hours": [
+                "13"
+              ],
+              "minutes": [
+                45
+              ]
+            },
+            "timeZone": "SE Asia Standard Time"
+          },
+          "metadata": {
+            "operationMetadataId": "e031a451-451f-453d-b701-aeab476cc4a8"
+          }
+        }
+      },
+      "actions": {
+        "Run_a_flow_built_with_Power_Automate_for_desktop": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "uiFlowId": "251bd633-5982-4dee-a9e2-5e6db7f002a5",
+              "runMode": "attended",
+              "runPriority": "normal"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_uiflow",
+              "operationId": "RunUIFlow_V2",
+              "connectionName": "shared_uiflow_1"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "77d6c864-a493-492a-be4c-282b344745f5"
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}
